@@ -1,5 +1,8 @@
 # Versions
 
+## Un mot pour l’atelier, 27 décembre 2026
+- En bas de l’outil, un timbre ouvre une carte postale : un défaut, une idée, sans compte. Rien de ce qui est saisi ne part avec.
+
 ## Robot de nuit, 27 décembre 2026
 - **Les offres d'emploi changent d'année toutes seules.** En janvier, le robot prend le fichier de 2027 et garde les mois de 2026 : on voit toujours les douze derniers mois. Avant, il fallait changer l'année à la main.
 - Si le ministère retire le fichier de 2026, ce qui est déjà en ligne en tient lieu.

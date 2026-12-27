@@ -10,6 +10,8 @@
 
 > **Prototype d'essai, avec les données publiques du Loiret.** Ce n'est pas un outil du Centre de gestion du Loiret et il n'engage personne. Aucun juriste n'a encore relu ses règles : tout se vérifie avant de s'en servir.
 >
+> **Une règle fausse, un mot obscur, un manque ?** [Écrire une carte postale](https://sandrineanne.github.io/ecrire/?outil=rh-en-commune), sans compte. Ne jamais y écrire le nom d'un agent.
+>
 > **DSI, OPSN, intercommunalité ?** [L'installer chez soi, ou le refaire à son nom](https://sandrineanne.github.io/reprendre/#rh-en-commune).
 
 ## Trois outils, chacun pour un manque
