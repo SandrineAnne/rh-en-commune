@@ -41,7 +41,7 @@ jobs:
           git diff --cached --quiet && { echo 'Rien de neuf : rien à publier.'; exit 0; }
           git -c user.name='Robot RH en commune' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "RH en commune : mise à jour de nuit"
           git pull -q --rebase && git push -q
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || { echo "::error title=Le site du dépôt n'est pas en ligne::La nouvelle version est enregistrée, mais pas visible. Ouvrir Settings, Pages, Branch : main, / (root), Save. Puis relancer."; exit 1; }
       - name: Dire si le relevé des offres a été refusé
         if: steps.offres.outcome == 'failure'
         run: exit 1
