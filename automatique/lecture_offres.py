@@ -37,10 +37,10 @@ def national(flux, deps):
         if m and m[1] in V: V[m[1]].append(x)
     return V
 
-def ranger(dep, voisins, brutes, COM, lignes, AN):
-    """brutes : {département: toutes ses communes} ; COM : les communes gardées, par code Insee. Rend (toutes les offres, celles qui ont une famille, le compte des écartées, la dernière date)."""
+def ranger(dep, voisins, brutes, COM, lignes, AN, origine=None):
+    """brutes : {département: toutes ses communes} ; COM : les communes gardées, par code Insee ; AN : on ne garde que les offres parues depuis ce jour ; origine : le jour zéro des dates rendues (AN sinon). Rend (toutes les offres, celles qui ont une famille, le compte des écartées, la dernière date)."""
     # Pour retrouver un lieu, il faut toutes les communes du département, pas seulement les proches : sinon une offre lointaine serait prise pour une voisine.
-    IDX = {}
+    IDX = {}; ZERO = origine or AN
     for d in [dep] + voisins:
         nm, cp = {}, collections.defaultdict(list)
         for c in brutes[d]:
@@ -70,7 +70,7 @@ def ranger(dep, voisins, brutes, COM, lignes, AN):
             elif m in famille: fa = famille[m]
             else: fa = len(FAM)
             n = x["Nature de l'emploi"]; fb = FE if re.search(r'\batsem\b', t, re.I) else FP if fa == len(FAM) and re.search(r'police municipale', t, re.I) else fa  # deux métiers mal rangés par quelques annonces, corrigés dans la liste seulement
-            TOUT.append((k, fb, 1 if x['Temps Plein'].strip() == 'Non' else 0, (j - AN).days, (f - AN).days if f else (j - AN).days + 30, heures(t), 'c' if 'uniquement' in n else 'f' if 'réservé' in n else '', titre(t, COM[k]['n']) or (FAM[fb][1] if fb < len(FAM) else 'Poste à découvrir'), x['Durée du contrat'].strip(), x['Référence']))
+            TOUT.append((k, fb, 1 if x['Temps Plein'].strip() == 'Non' else 0, (j - ZERO).days, (f - ZERO).days if f else (j - ZERO).days + 30, heures(t), 'c' if 'uniquement' in n else 'f' if 'réservé' in n else '', titre(t, COM[k]['n']) or (FAM[fb][1] if fb < len(FAM) else 'Poste à découvrir'), x['Durée du contrat'].strip(), x['Référence']))
             if fa == len(FAM): compte['métier hors familles'] += d == dep; continue
-            O.append((k, fa, 1 if x['Temps Plein'].strip() == 'Non' else 0, (j - AN).days, (f - AN).days if f else (j - AN).days + 30, heures(t), 'c' if 'uniquement' in n else 'f' if 'réservé' in n else '', x['Référence']))
+            O.append((k, fa, 1 if x['Temps Plein'].strip() == 'Non' else 0, (j - ZERO).days, (f - ZERO).days if f else (j - ZERO).days + 30, heures(t), 'c' if 'uniquement' in n else 'f' if 'réservé' in n else '', x['Référence']))
     return TOUT, O, compte, dernier

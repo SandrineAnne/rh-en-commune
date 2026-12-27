@@ -1,5 +1,10 @@
 # Versions
 
+## Robot de nuit, 27 décembre 2026
+- **Les offres d'emploi changent d'année toutes seules.** En janvier, le robot prend le fichier de 2027 et garde les mois de 2026 : on voit toujours les douze derniers mois. Avant, il fallait changer l'année à la main.
+- Si le ministère retire le fichier de 2026, ce qui est déjà en ligne en tient lieu.
+- Essayé avec de faux fichiers, de novembre 2026 à février 2028 : `tests/test_releve_offres.py`. Le vrai fichier de 2027 n'existe pas encore.
+
 ## Base Grist 0.10.0, 26 décembre 2026, dans la nuit
 **Personne n'a besoin de comprendre la base pour faire son travail.** L'outil des mairies ne change pas.
 - **Plus aucun tableau dans le menu.** Dix écrans nouveaux : on lit, on cherche, on ajoute, on corrige, on retire, on annule. Les tableaux restent dans « Données source ».

@@ -43,7 +43,7 @@ Les écrans de la base se publient de la même façon : `python3 build/ecrans.py
 
 - **Il ne signe pas.** Une personne lit le texte officiel et signe, toujours.
 - **Il n'appelle aucune IA.**
-- **Il ne change pas d'année tout seul** pour les offres d'emploi : en janvier, repartir du nouveau fichier.
+- **Il ne montre pas plus de douze mois** d'offres d'emploi. En janvier, il passe tout seul au fichier de la nouvelle année et garde les mois d'avant. Essayé avec de faux fichiers ([`tests/test_releve_offres.py`](../source/tests/test_releve_offres.py)) ; le vrai fichier de 2027 n'existe pas encore.
 - **GitHub arrête les tâches de nuit** d'un dépôt public resté soixante jours sans activité. Un clic les relance.
 
 ## Les fichiers
