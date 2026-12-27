@@ -1,0 +1,11 @@
+# Adresses présentes dans l'outil. Aucune n'est appelée : ce sont des liens que la personne ouvre elle-même.
+https://www.legifrance.gouv.fr              lien vers chaque article et chaque décision cités
+https://www.service-public.gouv.fr          liens vers les fiches officielles
+https://lannuaire.service-public.gouv.fr    liens vers les partenaires joignables
+https://lecomarquage.service-public.fr      archive officielle des fiches, que le centre télécharge lui-même
+https://www.cdg45.fr                        liens vers les pages, les modèles et les calendriers du centre de gestion
+https://docs.getgrist.com                   lien vers la base partagée, l'atelier, en lecture
+https://sandrineanne.github.io              lien vers l'histoire en une minute
+https://choisirleservicepublic.gouv.fr      lien vers une annonce encore ouverte
+sites des mairies et des communautés de communes    un lien par commune, d'après l'annuaire officiel (src/donnees/loiret.json)
+http://schemas.openxmlformats.org           identifiants des formats Word et Excel, jamais appelés

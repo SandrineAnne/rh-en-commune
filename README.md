@@ -133,7 +133,7 @@ La base se lit sans compte, et personne ne peut la modifier par ce lien. Pour y 
 - **Libre et gratuit** : licence EUPL, écrite par la Commission européenne pour les administrations.
 - **Aucune IA imposée.** Les outils tournent sans IA. Les messages prêts se collent dans celle que le centre a choisie, quelle qu'elle soit.
 - **GitHub ou GitLab.** Le robot de nuit a sa tâche pour les deux. Les écrans de la base se publient aussi depuis un GitLab interne : son adresse s'écrit dans la page « Entretenir la base ». Sur GitLab, rien n'a encore été essayé.
-- **Le code des écrans est ici** : [source/](source/). `python3 grist/assembler.py` les refait à l'identique.
+- **Tout le code est ici**, dans [source/](source/) : l'outil des mairies, la page du centre et les écrans de la base s'y refont à l'identique.
 
 Ces outils ont vocation à devenir un commun. Le premier centre de gestion qui s'en saisit en fixe les règles avec nous.
 
@@ -148,12 +148,24 @@ Ces outils ont vocation à devenir un commun. Le premier centre de gestion qui s
 
 La page n'envoie rien : elle s'interdit elle-même tout appel vers un autre site. Les réglages, les épingles et les fichiers chargés restent dans le navigateur. « Sources et limites », en bas de page, efface tout. Seule la dictée peut passer par le service vocal du navigateur : l'outil le dit et demande avant.
 
+## Ce que contient ce dépôt
+
+| Dossier | Ce que c'est | Pour qui |
+|---|---|---|
+| [`base/`](base/) | La base Grist à installer, avec [sa page de gestes](https://sandrineanne.github.io/rh-en-commune/base/) | Un centre de gestion |
+| [`automatique/`](automatique/) | Le robot de nuit, et son mode d'emploi | Le centre et son service informatique |
+| [`source/`](source/) | Le code des trois outils, leurs données publiques et leurs essais | Les personnes techniques |
+| [`ecrans/`](ecrans/) | Les écrans de la base, pour la mise à jour en un clic | Personne n'y touche |
+| `centre/`, `drome/`, `decouvrir/`, `a-jour/` | Les pages en ligne | Tout le monde, par les liens du haut |
+
+**Reprendre l'outil pour un autre département** : copier ce dépôt (*Fork* sur GitHub, *Import project* sur GitLab), installer la base, puis suivre [le mode d'emploi du robot](automatique/). Les données du Loiret se remplacent dans [`source/`](source/).
+
 ## Dire ce qui ne va pas
 
-Une règle fausse, un mot obscur, un manque : [le signaler ici](https://github.com/SandrineAnne/sandrineanne.github.io/issues). Ne jamais y écrire le nom d'un agent.
+Une règle fausse, un mot obscur, un manque : [le signaler ici](https://github.com/SandrineAnne/rh-en-commune/issues). Ne jamais y écrire le nom d'un agent.
 
 ## Sources et licence
 
 Textes et décisions : Légifrance et JusticeLibre. Fiches et annuaire : service-public.gouv.fr. Comptes des communes : OFGL et DGFiP. Offres d'emploi : Choisir le service public (DGAFP). Relief et rivières : IGN. Services, tarifs et calendriers : site public du Centre de gestion du Loiret. Relevés les 25 et 26 décembre 2026.
 
-Code et textes : [EUPL 1.2](../LICENSE). Polices Atkinson Hyperlegible Next et Overpass : SIL Open Font License. Les données gardent la licence de leur producteur.
+Code et textes : [EUPL 1.2](LICENSE). Polices Atkinson Hyperlegible Next et Overpass : SIL Open Font License. Les données gardent la licence de leur producteur.

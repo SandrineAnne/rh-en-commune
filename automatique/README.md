@@ -16,7 +16,7 @@ Il regarde aussi si le ministère a publié un nouveau relevé d'offres d'emploi
 
 ## L'essayer tout de suite
 
-1. Dans le dépôt, ouvrir l'onglet **Actions**.
+1. Ouvrir l'onglet **[Actions](https://github.com/SandrineAnne/rh-en-commune/actions)** du dépôt.
 2. À gauche, choisir **RH en commune, mise à jour de nuit**.
 3. À droite, **Run workflow**, puis le bouton vert.
 4. Trois minutes plus tard, une coche verte. Le journal dit ce qui a changé.
@@ -35,7 +35,7 @@ La clé donne accès à la base : la prendre sur un compte qui peut seulement li
 
 ## Dans un GitLab interne
 
-Même robot, autre bouton : copier `gitlab/gitlab-ci.yml` à la racine du projet, sous le nom `.gitlab-ci.yml`, puis suivre les lignes du haut du fichier. **Pas encore essayé sur un GitLab** : le service informatique le valide d'abord.
+Même robot, autre bouton : importer ce dépôt dans GitLab. Le fichier `.gitlab-ci.yml` est déjà à la racine ; ses premières lignes disent quoi régler. **Pas encore essayé sur un GitLab** : le service informatique le valide d'abord.
 
 Les écrans de la base se publient de la même façon : `python3 build/ecrans.py <dossier du site>`, depuis [le code](../source/). Écrire ensuite l'adresse du dossier `ecrans/` dans la page « Entretenir la base ».
 
@@ -55,6 +55,6 @@ lecture_offres.py      range les offres par commune et par type de poste
 communes-offres.json   les communes du Loiret et des sept départements voisins
 envoyer-widget.html    la page « Envoyer aux mairies » de la base
 grist-en-memoire.js    la base lue, rendue à cette page
-tache-github.yml       la tâche de nuit ; sa copie active est dans .github/workflows
+tache-github.yml       la tâche de nuit ; sa copie active est .github/workflows/nuit.yml
 gitlab/gitlab-ci.yml   la même tâche, pour un GitLab
 ```

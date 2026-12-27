@@ -1,0 +1,15 @@
+/* Réservé à la page du centre de gestion : l'en-tête bleu, l'aperçu d'une mairie, la fenêtre ouverte depuis la base Grist. */
+[data-vue=centre] .haut { background: var(--barre, #1b2563); border-color: var(--barre, #1b2563); color: #fff; }
+[data-vue=centre] .haut :is(.marque, .statut, .lien, .perso-b) { color: #fff; }
+[data-vue=centre] .haut :focus-visible { outline-color: #fff; }
+.cote { order: -1; font-weight: 700; font-size: .94rem; background: #fab40a; color: #2b1d00; border-radius: 99px; padding: .16rem .8rem; }
+.retour-c { background: #fab40a; color: #2b1d00; padding: .6rem max(1.5rem, calc((100% - 1200px) / 2 + 1.5rem)); font-weight: 600; } .retour-c a { color: inherit; margin-left: .6rem; } .retour-c :focus-visible { outline-color: #2b1d00; }
+/* Dans la base Grist : la réponse seule, et deux gestes toujours visibles */
+[data-cadre] :is(.haut, .loire, .bas, .onglets, .tete, .retour, .suivre, .epingle) { display: none; } [data-cadre] main { padding-top: 1rem; padding-bottom: 6rem; }
+#barre-c { position: fixed; inset: auto 0 0; display: flex; flex-wrap: wrap; gap: .6rem 1rem; padding: .8rem 1.5rem; background: var(--feuille); border-top: 1px solid var(--trait); box-shadow: 0 -8px 24px rgba(20, 30, 80, .12); z-index: 5; } #barre-c[hidden] { display: none; }
+#barre-c button { font: inherit; font-weight: 650; border-radius: 8px; padding: .6rem 1.1rem; cursor: pointer; border: 1.5px solid var(--fonce); background: transparent; color: var(--fonce); } #barre-c .plein { background: var(--fonce); color: var(--sur); }
+@media (max-width: 720px) { .retour-c { padding: .55rem 1rem; } .cote { display: inline-block; margin-bottom: .2rem; } #barre-c { padding: .7rem 1rem; } #barre-c button { flex: 1 1 100%; } }
+@media print { .retour-c, #barre-c { display: none !important; } }
+/* Contrôler et publier */
+.garde { border: 2px solid var(--trait); border-radius: 14px; padding: 1rem 1.2rem; margin: .4rem 0 1.4rem; } .garde h4 { font-size: 1.15rem; } .garde.bon { border-color: #2f7d4f; } .garde.avertit { border-color: #e0a100; } .garde.bloque { border-color: #c1121f; } .garde ul { list-style: none; padding: 0; margin: .5rem 0; } .garde li { padding-left: 1.7rem; position: relative; margin: .4rem 0; } .garde li::before { position: absolute; left: 0; font-weight: 700; } .garde li.bon::before { content: '✓'; color: #2f7d4f; } .garde li.avertit::before { content: '!'; left: .35rem; color: #a86f00; } .garde li.bloque::before { content: '✕'; color: #c1121f; } .garde summary { cursor: pointer; }
+.suite-p { margin: 1rem 0 1rem 1.4rem; list-style: decimal; } .garde ~ p .lien + .lien { margin-left: 1rem; } .suite-p li { margin: .35rem 0; } .retours { margin-top: .8rem; } button[disabled] { opacity: .45; cursor: not-allowed; }
