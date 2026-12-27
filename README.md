@@ -9,6 +9,8 @@
 ### [➜ L'outil des mairies](https://sandrineanne.github.io/rh-en-commune/) · [➜ La page du centre](https://sandrineanne.github.io/rh-en-commune/centre/) · [➜ L'atelier, dans Grist](https://docs.getgrist.com/eouNTRYtaUj6/RH-en-commune-latelier-du-centre-de-gestion-prototype-exemples-inventes)
 
 > **Prototype d'essai, avec les données publiques du Loiret.** Ce n'est pas un outil du Centre de gestion du Loiret et il n'engage personne. Aucun juriste n'a encore relu ses règles : tout se vérifie avant de s'en servir.
+>
+> **DSI, OPSN, intercommunalité ?** [L'installer chez soi, ou le refaire à son nom](https://sandrineanne.github.io/reprendre/#rh-en-commune).
 
 ## Trois outils, chacun pour un manque
 
