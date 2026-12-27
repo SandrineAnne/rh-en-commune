@@ -164,7 +164,7 @@ La page n'envoie rien : elle s'interdit elle-même tout appel vers un autre site
 
 ## Dire ce qui ne va pas
 
-Une règle fausse, un mot obscur, un manque : [le signaler ici](https://github.com/SandrineAnne/rh-en-commune/issues). Ne jamais y écrire le nom d'un agent.
+Une règle fausse, un mot obscur, un manque : [le signaler ici](https://github.com/SandrineAnne/rh-en-commune/issues) (compte GitHub gratuit nécessaire). Ne jamais y écrire le nom d'un agent.
 
 ## Sources et licence
 
