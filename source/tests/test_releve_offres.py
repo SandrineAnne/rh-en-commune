@@ -1,11 +1,15 @@
 """Le relevé des offres d'emploi change d'année tout seul : de faux fichiers du ministère, servis ici, de novembre 2026 à février 2028.
 Usage : python3 tests/test_releve_offres.py"""
-import contextlib, csv, datetime as dt, functools, http.server, io, json, os, pathlib, random, re, sys, tempfile, threading
+import contextlib, csv, datetime as dt, functools, gzip, http.server, io, json, os, pathlib, random, re, sys, tempfile, threading
 R = pathlib.Path(__file__).resolve().parent.parent; A = next(p for p in (R / 'automatique', R.parent / 'automatique') if p.exists()); sys.path.insert(0, str(A)); T = pathlib.Path(tempfile.mkdtemp()); n = 0
 
 
 class Muet(http.server.SimpleHTTPRequestHandler):
+    plie = False
     def log_message(self, *a): pass
+    def do_GET(self):
+        if not Muet.plie: return super().do_GET()
+        b = gzip.compress((T / self.path.lstrip('/')).read_bytes()); self.send_response(200); self.send_header('Content-Encoding', 'gzip'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b)
 
 
 S = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Muet, directory=str(T))); threading.Thread(target=S.serve_forever, daemon=True).start(); U = f'http://127.0.0.1:{S.server_port}/'
@@ -84,4 +88,6 @@ for c in LUES:
 for c in ('Date de première publication', 'Date de fin de publication par défaut', 'Métier', 'Localisation du poste', 'Temps Plein', "Nature de l'emploi", 'Organisme de rattachement'):
     servir(_20261129=[dict(x, **{c: ''}) for x in bon]); r, P, t = nuit(D(2026, 11, 30)); ok(r == 1 and 'REFUSÉ' in t and (T / 'offres.json').read_text(encoding='utf-8') == garde, f'« {c} » vidée : {t}')
 servir(_20261129=bon + annee(2026, D(2026, 11, 28))[len(bon):]); r, P, t = nuit(D(2026, 11, 30)); ok(r == 0, 'un relevé normal passe toujours : ' + t)
+# Le portail compresse sa réponse sans qu'on le demande : le relevé est lu quand même
+(T / 'offres.json').write_text(garde, encoding='utf-8'); Muet.plie = True; servir(_20261130=bon + annee(2026, D(2026, 11, 28))[len(bon):]); r, P, t = nuit(D(2026, 11, 30)); ok(r == 0 and P['jusqu'] == '2026-11-28', 'réponse compressée : ' + t)
 print(n, 'contrôles réussis')

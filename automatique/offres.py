@@ -4,13 +4,14 @@ Source : « Les offres diffusées sur Choisir le Service Public », data.gouv.fr
 
 L'année change toute seule. Le ministère publie un fichier par année, qui grossit chaque semaine. En janvier, le nouveau est presque vide : on y ajoute donc l'année d'avant,
 lue dans son dernier fichier ou, s'il a disparu, dans ce qui est déjà en ligne. On montre l'année 2026 depuis son premier jour, puis les douze derniers mois."""
-import datetime, io, json, os, pathlib, re, sys, urllib.request
+import datetime, gzip, io, json, os, pathlib, re, sys, urllib.request
 ICI = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(ICI)); from lecture_offres import FAM, LUES, jour, national, plat, ranger
 JEU = os.environ.get('OFFRES_JEU', 'https://www.data.gouv.fr/api/1/datasets/6322e99e12175f7eb26ff465/')
 
 
 def ouvrir(u):
-    return urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'RH-en-commune'}), timeout=300)
+    r = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'RH-en-commune'}), timeout=300)
+    return gzip.GzipFile(fileobj=r) if (r.headers.get('Content-Encoding') or '').lower() == 'gzip' else r               # certains portails compressent sans qu'on le demande
 
 
 def lire(u, deps):
