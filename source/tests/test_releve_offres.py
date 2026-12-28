@@ -1,6 +1,6 @@
 """Le relevé des offres d'emploi change d'année tout seul : de faux fichiers du ministère, servis ici, de novembre 2026 à février 2028.
 Usage : python3 tests/test_releve_offres.py"""
-import contextlib, csv, datetime as dt, functools, http.server, io, json, os, pathlib, random, sys, tempfile, threading
+import contextlib, csv, datetime as dt, functools, http.server, io, json, os, pathlib, random, re, sys, tempfile, threading
 R = pathlib.Path(__file__).resolve().parent.parent; A = next(p for p in (R / 'automatique', R.parent / 'automatique') if p.exists()); sys.path.insert(0, str(A)); T = pathlib.Path(tempfile.mkdtemp()); n = 0
 
 
@@ -41,7 +41,7 @@ def servir(**fichiers):
 
 def nuit(auj):
     s = io.StringIO()
-    with contextlib.redirect_stdout(s): r = offres.main(T / 'offres.json', auj)
+    with contextlib.redirect_stdout(s): r = offres.nuit(T / 'offres.json', auj)
     return r, json.loads((T / 'offres.json').read_text(encoding='utf-8')), s.getvalue()
 
 
@@ -73,4 +73,15 @@ servir(_20271231=annee(2027, D(2027, 12, 31)), _20280213=annee(2028, D(2028, 2, 
 # Refus : relevé amputé, département vide, date à venir ; l'ancien reste
 for quoi, f in (('amputé', dict(_20261129=a26(D(2026, 11, 27))[:400])), ('département vide', dict(_20261129=[x for x in a26(D(2026, 11, 27)) if '(89)' not in x['Localisation du poste']])), ('date à venir', dict(_20261129=a26(D(2026, 12, 20))))):
     (T / 'offres.json').write_text(garde, encoding='utf-8'); servir(**f); r, P, t = nuit(D(2026, 11, 30)); ok(r == 1 and 'REFUSÉ' in t and (T / 'offres.json').read_text(encoding='utf-8') == garde, quoi + ' : ' + t)
+# Changement de forme : chaque colonne renommée, puis vidée. Refusé, dit en clair, l'ancien relevé reste
+LUES = offres.LUES; ok(set(re.findall(r'''x\[(?:'([^']+)'|"([^"]+)")\]''', (A / 'lecture_offres.py').read_text(encoding='utf-8'))) == {(c, '') if "'" not in c else ('', c) for c in LUES}, 'chaque colonne lue est dans la liste contrôlée'); bon = a26(D(2026, 11, 27)); vieilles = COLS[:]
+plus = lambda j: f"{dt.datetime.strptime(j, '%d/%m/%Y') + dt.timedelta(45):%d/%m/%Y}"
+bon = [dict(x, **{'Date de fin de publication par défaut': plus(x['Date de première publication']), 'Temps Plein': 'Non' if i % 3 == 0 else 'Oui', "Nature de l'emploi": 'Emploi ouvert uniquement aux contractuels' if i % 2 else x["Nature de l'emploi"], **({'Métier': "Chargée / Chargé d'entretien des locaux", 'Intitulé du poste': 'Agent d’entretien'} if i % 4 else {})}) for i, x in enumerate(bon)]
+(T / 'offres.json').write_text(json.dumps(dict(P0, offres=[], jusqu='2026-01-01')), encoding='utf-8'); servir(_20261128=bon); r, P, t = nuit(D(2026, 11, 29)); ok(r == 0, 'départ : ' + t); garde = (T / 'offres.json').read_text(encoding='utf-8')
+for c in LUES:
+    COLS[COLS.index(c)] = c + ' (nouveau nom)'; servir(_20261129=[{(k + ' (nouveau nom)' if k == c else k): v for k, v in x.items()} for x in bon]); COLS[:] = vieilles
+    r, P, t = nuit(D(2026, 11, 30)); ok(r == 1 and 'colonne introuvable : ' + c in t and (T / 'offres.json').read_text(encoding='utf-8') == garde, f'« {c} » renommée : {t}')
+for c in ('Date de première publication', 'Date de fin de publication par défaut', 'Métier', 'Localisation du poste', 'Temps Plein', "Nature de l'emploi", 'Organisme de rattachement'):
+    servir(_20261129=[dict(x, **{c: ''}) for x in bon]); r, P, t = nuit(D(2026, 11, 30)); ok(r == 1 and 'REFUSÉ' in t and (T / 'offres.json').read_text(encoding='utf-8') == garde, f'« {c} » vidée : {t}')
+servir(_20261129=bon + annee(2026, D(2026, 11, 28))[len(bon):]); r, P, t = nuit(D(2026, 11, 30)); ok(r == 0, 'un relevé normal passe toujours : ' + t)
 print(n, 'contrôles réussis')

@@ -10,9 +10,17 @@
 2. **Il garde seulement ce qui est signé.** Une ligne sans signature attend.
 3. **Il refait l'outil des communes**, avec les mêmes pages que le centre utilise à la main.
 4. **Il passe huit contrôles**, puis ouvre l'outil sans internet et pose une question.
-5. **Tout est vert ?** Il publie et l'écrit dans le journal. **Un contrôle refuse ?** L'ancienne version reste, et GitHub envoie un courriel.
+5. **Tout est vert ?** Il publie et l'écrit dans le journal. **Un contrôle refuse ?** L'ancienne version reste, et un [signalement](https://github.com/SandrineAnne/rh-en-commune/issues) s'ouvre. Il dit quoi regarder, et se ferme tout seul.
 
 Il regarde aussi si le ministère a publié un nouveau relevé d'offres d'emploi. Si oui, il refait la carte.
+
+GitHub saute parfois un passage. Le robot a donc quatre créneaux : le premier qui réussit suffit, les autres ne font rien.
+
+## Si le ministère change son fichier
+
+Une colonne renommée, un libellé modifié : le robot refuse le relevé, garde l'ancien et **nomme la colonne** dans le signalement. L'outil ne s'arrête pas.
+
+Pour réparer : écrire le nouveau nom dans `lecture_offres.py`, dans la liste `LUES` et là où la colonne est lue, puis lancer `python3 source/tests/test_releve_offres.py`.
 
 ## L'essayer tout de suite
 
@@ -55,6 +63,7 @@ lecture_offres.py      range les offres par commune et par type de poste
 communes-offres.json   les communes du Loiret et des sept départements voisins
 envoyer-widget.html    la page « Envoyer aux mairies » de la base
 grist-en-memoire.js    la base lue, rendue à cette page
+signaler.sh            ouvre, tient à jour et ferme le signalement
 tache-github.yml       la tâche de nuit ; sa copie active est .github/workflows/nuit.yml
 gitlab/gitlab-ci.yml   la même tâche, pour un GitLab
 ```

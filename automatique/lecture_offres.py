@@ -29,10 +29,15 @@ def titre(t, commune):  # l'intitulé sans le nom de la commune ni « h/f », d�
     t = re.sub(r'\b(rh|dgs|dga|ccas|cias|vrd|atsem|alsh|sig|cni|dst)\b', lambda m: m[0].upper(), re.sub(r'\s*\[\.\.\.\]', '…', t), flags=re.I)
     return t.replace("'", '’')[:110].strip()
 
+# Les colonnes lues dans le fichier du ministère. S'il en renomme une, rien n'est repris et le robot la nomme.
+LUES = ('Organisme de rattachement', 'Date de première publication', 'Date de fin de publication par défaut', 'Référence', 'Métier', 'Intitulé du poste', 'Localisation du poste',
+        "Lieu d'affectation (sans géolocalisation)", "Lieu d'affectation", 'Temps Plein', "Nature de l'emploi", 'Durée du contrat')
 def national(flux, deps):
     """Le fichier national, réduit aux départements utiles : {département: [lignes]}."""
     csv.field_size_limit(10 ** 9); V = {d: [] for d in deps}
-    for x in csv.DictReader(flux, delimiter=';'):
+    T = csv.DictReader(flux, delimiter=';'); manque = [c for c in LUES if c not in (T.fieldnames or [])]
+    if manque: raise KeyError(', '.join(manque))
+    for x in T:
         m = re.search(r'\(\s*(\w+)\s*\)\s*$', x['Localisation du poste'] or '')
         if m and m[1] in V: V[m[1]].append(x)
     return V

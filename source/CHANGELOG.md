@@ -1,5 +1,11 @@
 # Versions
 
+## Robot de nuit, 28 décembre 2026
+- **Le ministère change son fichier ? Le robot le voit et nomme la colonne.** Avant, il s'arrêtait sur un message technique, et une colonne vidée passait inaperçue.
+- **Un signalement s'ouvre** quand la nuit s'est mal passée, et se ferme tout seul. Avant, il fallait ouvrir l'onglet « Actions ».
+- **Quatre créneaux au lieu d'un.** GitHub avait sauté la nuit du 27 au 28 décembre. Le premier passage qui réussit suffit.
+- Essayé en renommant, puis en vidant les colonnes du fichier : `tests/test_releve_offres.py`.
+
 ## Un mot pour l’atelier, 27 décembre 2026
 - En bas de l’outil, un timbre ouvre une carte postale : un défaut, une idée, sans compte. Rien de ce qui est saisi ne part avec.
 

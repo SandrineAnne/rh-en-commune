@@ -1,14 +1,20 @@
 # RH en commune : la mise à jour de nuit.
 # Chaque nuit, ou à la demande (onglet « Actions », « Run workflow »), le robot relit la base Grist et les offres d'emploi,
 # refait l'outil des communes, le contrôle, et ne le publie que si tout est vert. Rien à faire à la main.
+# Un relevé refusé, un contrôle rouge : l'ancienne version reste, et un signalement s'ouvre. Il se ferme tout seul.
 name: RH en commune, mise à jour de nuit
 on:
-  schedule:
+  schedule:                     # GitHub saute parfois un passage : quatre créneaux, le premier qui réussit suffit
     - cron: '17 2 * * *'        # vers 3 h 17 l'hiver, 4 h 17 l'été
+    - cron: '47 4 * * *'
+    - cron: '17 7 * * *'
+    - cron: '47 10 * * *'
   workflow_dispatch:
 permissions:
   contents: write               # enregistrer la nouvelle version
   pages: write                  # demander sa mise en ligne
+  issues: write                 # ouvrir et fermer le signalement
+  actions: read                 # savoir si un passage a déjà réussi aujourd'hui
 concurrency: rh-en-commune
 jobs:
   nuit:
@@ -22,18 +28,38 @@ jobs:
       ADRESSE: https://sandrineanne.github.io/rh-en-commune/a-jour/
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Déjà fait aujourd'hui ?
+        id: quand
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          fait=0
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then fait=$(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/nuit.yml/runs" -f status=success -f created=">=$(date -u +%F)" --jq .total_count || echo 0); fi
+          if [ "$fait" -gt 0 ]; then echo 'Un passage a déjà réussi aujourd’hui.'; else echo 'faire=oui' >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: steps.quand.outputs.faire == 'oui'
         with:
           python-version: '3.13'
       - name: Préparer le navigateur du robot
+        id: navigateur
+        if: steps.quand.outputs.faire == 'oui'
         run: pip install playwright==1.63.0 && playwright install --with-deps chromium
       - name: Les offres d'emploi (data.gouv.fr)
         id: offres
+        if: steps.quand.outputs.faire == 'oui'
         continue-on-error: true # un relevé refusé n'empêche pas de mettre à jour les règles
-        run: python automatique/offres.py offres.json
+        run: |
+          set -o pipefail
+          python automatique/offres.py offres.json 2>&1 | tee "$RUNNER_TEMP/offres.txt"
       - name: L'outil des communes (base Grist)
-        run: python automatique/robot.py
+        id: outil
+        if: steps.quand.outputs.faire == 'oui'
+        run: |
+          set -o pipefail
+          python automatique/robot.py 2>&1 | tee "$RUNNER_TEMP/outil.txt"
       - name: Publier, seulement s'il y a du nouveau
+        id: publication
+        if: steps.quand.outputs.faire == 'oui'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -42,6 +68,12 @@ jobs:
           git -c user.name='Robot RH en commune' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "RH en commune : mise à jour de nuit"
           git pull -q --rebase && git push -q
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || { echo "::error title=Le site du dépôt n'est pas en ligne::La nouvelle version est enregistrée, mais pas visible. Ouvrir Settings, Pages, Branch : main, / (root), Save. Puis relancer."; exit 1; }
+      - name: Signaler ce qui n'a pas marché, ou refermer le signalement
+        if: always() && steps.quand.outputs.faire == 'oui'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIEN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: bash automatique/signaler.sh "${{ steps.navigateur.outcome }}" "${{ steps.offres.outcome }}" "${{ steps.outil.outcome }}" "${{ steps.publication.outcome }}"
       - name: Dire si le relevé des offres a été refusé
         if: steps.offres.outcome == 'failure'
         run: exit 1
