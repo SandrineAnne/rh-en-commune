@@ -1,5 +1,8 @@
 # Versions
 
+## Mettre à jour sans crainte, 31 décembre 2026
+En bas de l'outil, un lien mène à une page qui explique, pas à pas, comment prendre la version la plus récente. Rien ne part tout seul : il faut cliquer. Aucune règle ne change.
+
 ## Relecture d'expert, 31 décembre 2026
 Chaque règle a été relue comme le ferait un responsable des ressources humaines d'une collectivité, texte officiel en main.
 

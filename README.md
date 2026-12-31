@@ -12,6 +12,8 @@
 >
 > **Une règle fausse, un mot obscur, un manque ?** [Écrire une carte postale](https://sandrineanne.github.io/ecrire/?outil=rh-en-commune), sans compte. Ne jamais y écrire le nom d'un agent.
 >
+> **Déjà téléchargé ?** [Le mettre à jour, pas à pas](https://sandrineanne.github.io/mettre-a-jour/#rh-en-commune). Rien d'urgent, rien à casser : l'ancien fichier reste là, et le travail se garde.
+>
 > **DSI, OPSN, intercommunalité ?** [L'installer chez soi, ou le refaire à son nom](https://sandrineanne.github.io/reprendre/#rh-en-commune).
 
 ## Trois outils, chacun pour un manque
