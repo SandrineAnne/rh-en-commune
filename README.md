@@ -1,9 +1,9 @@
 # RH en commune
 
 <p align="center">
-<a href="https://sandrineanne.github.io/rh-en-commune/"><img src="https://sandrineanne.github.io/images/boutons/ouvrir.png" width="205" alt="Ouvrir l'outil, sans compte"></a>
-<a href="https://sandrineanne.github.io/mettre-a-jour/#rh-en-commune"><img src="https://sandrineanne.github.io/images/boutons/mettre-a-jour.png" width="205" alt="Mettre à jour, pas à pas, sans rien casser"></a>
-<a href="https://sandrineanne.github.io/ecrire/?outil=rh-en-commune"><img src="https://sandrineanne.github.io/images/boutons/aide.png" width="205" alt="Poser une question sur une carte postale"></a>
+<a href="https://sandrineanne.github.io/rh-en-commune/"><img src="https://sandrineanne.github.io/images/boutons/ouvrir.png" width="200" alt="Ouvrir l'outil, sans compte"></a>
+<a href="https://sandrineanne.github.io/mettre-a-jour/#rh-en-commune"><img src="https://sandrineanne.github.io/images/boutons/mettre-a-jour.png" width="200" alt="Mettre à jour, pas à pas, sans rien casser"></a>
+<a href="https://sandrineanne.github.io/ecrire/?outil=rh-en-commune"><img src="https://sandrineanne.github.io/images/boutons/aide.png" width="200" alt="Poser une question sur une carte postale"></a>
 </p>
 
 <p align="center"><b>Première visite ici ?</b> Rien à comprendre, rien à casser, pas de compte à créer. <a href="https://sandrineanne.github.io/premiere-visite/">GitHub, en deux minutes</a></p>
