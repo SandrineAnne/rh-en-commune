@@ -281,6 +281,16 @@
     "cas": "Sauf : fonctionnaire, 28 h ou plus"
    },
    {
+    "titre": "Remettre à l’agent sa feuille d’accident",
+    "quand": "dès que l’accident est connu",
+    "texte": "Il la montre au médecin et à la pharmacie : les soins liés à l’accident ne sont pas à avancer. Elle se remplit en même temps que la déclaration.",
+    "refs": [
+     "CSS L. 441-5"
+    ],
+    "conseil": false,
+    "cas": "Sauf : fonctionnaire, 28 h ou plus"
+   },
+   {
     "titre": "Prévenir la médecine préventive",
     "quand": "dans la foulée",
     "texte": "Et l’assurance statutaire si le contrat couvre ces agents.",
@@ -334,7 +344,7 @@
    {
     "titre": "Décider si l’accident vient du service",
     "quand": "",
-    "texte": "Un mois à partir de la déclaration. Un accident sur le lieu et pendant le temps de travail est présumé lié au service. Trois mois de plus en cas d’enquête, d’expertise ou de conseil médical.",
+    "texte": "Un mois à partir de la déclaration. Un accident sur le lieu et pendant le temps de travail est présumé lié au service. Trois mois de plus s’il faut un médecin agréé ou le conseil médical : prévenir l’agent. Une enquête ne donne ce délai que pour un accident de trajet.",
     "refs": [
      "L. 822-18",
      "Décret 87-602, art. 37-5"
@@ -423,7 +433,7 @@
    {
     "titre": "Décider",
     "quand": "",
-    "texte": "Trente jours au plus après la demande. Un refus se motive ; pour un motif de service, il faut d’abord un entretien.",
+    "texte": "Trente jours au plus après la demande. Un refus se motive. Pour un motif de service, il faut d’abord un entretien ; pour un motif médical, l’avis du médecin agréé.",
     "refs": [
      "Décret 87-602, art. 13-2"
     ],
@@ -461,12 +471,28 @@
   "titre": "Un enfant arrive",
   "essentiel": [
    [
-    "La future mère",
-    "Seize semaines de congé pour un premier ou un deuxième enfant, payées en entier. Le congé est automatique : il ne se refuse pas."
+    "La future mère, premier ou deuxième enfant",
+    "Seize semaines de congé, payées en entier. Le congé est automatique : il ne se refuse pas."
+   ],
+   [
+    "La future mère, troisième enfant ou plus",
+    "Vingt-six semaines de congé, payées en entier. Le congé est automatique : il ne se refuse pas."
+   ],
+   [
+    "La future mère, jumeaux",
+    "Trente-quatre semaines de congé, payées en entier. Le congé est automatique : il ne se refuse pas."
+   ],
+   [
+    "La future mère, trois bébés ou plus",
+    "Quarante-six semaines de congé, payées en entier. Le congé est automatique : il ne se refuse pas."
    ],
    [
     "Le père ou l’autre parent",
     "Vingt-cinq jours de congé, payés en entier. Quatre jours sont obligatoires juste après la naissance."
+   ],
+   [
+    "Le père ou l’autre parent, jumeaux ou plus",
+    "Trente-deux jours de congé, payés en entier. Quatre jours sont obligatoires juste après la naissance."
    ]
   ],
   "faire": [
@@ -533,13 +559,44 @@
    {
     "titre": "Début du congé de maternité",
     "quand": "",
+    "texte": "Vingt-quatre semaines avant la date prévue.",
+    "refs": [
+     "C. trav. L. 1225-18"
+    ],
+    "conseil": false,
+    "cas": "Trois bébés ou plus"
+   },
+   {
+    "titre": "Début du congé de maternité",
+    "quand": "",
+    "texte": "Douze semaines avant la date prévue.",
+    "refs": [
+     "C. trav. L. 1225-18"
+    ],
+    "conseil": false,
+    "cas": "Des jumeaux"
+   },
+   {
+    "titre": "Début du congé de maternité",
+    "quand": "",
+    "texte": "Huit semaines avant la date prévue. L’agent peut en reporter trois après la naissance, avec l’accord de sa sage-femme ou de son médecin.",
+    "refs": [
+     "C. trav. L. 1225-19",
+     "Décret 2021-846, art. 3"
+    ],
+    "conseil": false,
+    "cas": "Un enfant, le troisième ou plus"
+   },
+   {
+    "titre": "Début du congé de maternité",
+    "quand": "",
     "texte": "Six semaines avant la date prévue. L’agent peut en reporter trois après la naissance, avec l’accord de sa sage-femme ou de son médecin.",
     "refs": [
      "C. trav. L. 1225-17",
      "Décret 2021-846, art. 3"
     ],
     "conseil": false,
-    "cas": "La future mère"
+    "cas": "La future mère, Un enfant, le premier ou le deuxième"
    },
    {
     "titre": "Préparer le remplacement",
@@ -554,10 +611,32 @@
    {
     "titre": "Fin du congé de maternité",
     "quand": "",
-    "texte": "Dix semaines après la naissance. Plus long à partir du troisième enfant ou pour des jumeaux.",
-    "refs": [],
+    "texte": "Vingt-deux semaines après la naissance. La date se recale sur le jour réel de l’accouchement.",
+    "refs": [
+     "C. trav. L. 1225-18"
+    ],
     "conseil": false,
-    "cas": "La future mère"
+    "cas": "Des jumeaux ; trois bébés ou plus"
+   },
+   {
+    "titre": "Fin du congé de maternité",
+    "quand": "",
+    "texte": "Dix-huit semaines après la naissance. La date se recale sur le jour réel de l’accouchement.",
+    "refs": [
+     "C. trav. L. 1225-19"
+    ],
+    "conseil": false,
+    "cas": "Un enfant, le troisième ou plus"
+   },
+   {
+    "titre": "Fin du congé de maternité",
+    "quand": "",
+    "texte": "Dix semaines après la naissance. La date se recale sur le jour réel de l’accouchement.",
+    "refs": [
+     "C. trav. L. 1225-17"
+    ],
+    "conseil": false,
+    "cas": "La future mère, Un enfant, le premier ou le deuxième"
    },
    {
     "titre": "Proposer le congé supplémentaire de naissance",
@@ -853,7 +932,7 @@
    {
     "titre": "Envoyer le contrat à la préfecture",
     "quand": "",
-    "texte": "Dans les quinze jours de la signature. Le contrat de remplacement n’est pas dispensé.",
+    "texte": "Dans les quinze jours de la signature. Seuls les renforts et les saisonniers en sont dispensés, pas les remplaçants.",
     "refs": [
      "CGCT L. 2131-2"
     ],
@@ -975,16 +1054,6 @@
   ],
   "faire": [
    {
-    "titre": "Prendre l’arrêté de nomination",
-    "quand": "",
-    "texte": "Après l’accord de l’ancienne commune sur la date.",
-    "refs": [
-     "L. 452-36"
-    ],
-    "conseil": false,
-    "cas": "Fonctionnaire déjà titulaire"
-   },
-   {
     "titre": "Déclarer l’embauche",
     "quand": "",
     "texte": "Sur le site de l’Urssaf, avant le premier jour.",
@@ -995,6 +1064,16 @@
     "cas": "Sauf : fonctionnaire déjà titulaire"
    },
    {
+    "titre": "Demander une attestation sur l’honneur",
+    "quand": "",
+    "texte": "L’agent écrit qu’il n’a pas touché, depuis six ans, une indemnité de rupture conventionnelle d’un employeur territorial. S’il en a touché une, il la rembourse à cet employeur. Règle nouvelle, depuis le 8 août 2026.",
+    "refs": [
+     "Décret 2019-1593, art. 8"
+    ],
+    "conseil": false,
+    "cas": ""
+   },
+   {
     "titre": "Signer le contrat",
     "quand": "",
     "texte": "Avant le premier jour. Un exemplaire pour l’agent, un pour le centre de gestion.",
@@ -1003,6 +1082,16 @@
     ],
     "conseil": false,
     "cas": "Contractuel"
+   },
+   {
+    "titre": "Prendre l’arrêté de nomination",
+    "quand": "",
+    "texte": "Après l’accord de l’ancienne commune sur la date.",
+    "refs": [
+     "L. 452-36"
+    ],
+    "conseil": false,
+    "cas": "Fonctionnaire déjà titulaire"
    },
    {
     "titre": "Prendre l’arrêté de nomination",
@@ -1097,7 +1186,7 @@
    {
     "titre": "Faire le point avec l’agent, par écrit",
     "quand": "",
-    "texte": "Les progrès, les manques, ce qui est attendu. Un refus sans rapport écrit ne tient pas.",
+    "texte": "Les progrès, les manques, ce qui est attendu. Un refus sans traces écrites se défend mal devant le juge.",
     "refs": [],
     "conseil": true,
     "cas": ""
@@ -1105,22 +1194,12 @@
    {
     "titre": "Demander l’avis de la commission administrative paritaire",
     "quand": "",
-    "texte": "À confirmer avec le centre de gestion selon le motif du refus.",
+    "texte": "Obligatoire avant de refuser la titularisation, pour insuffisance professionnelle ou pour faute.",
     "refs": [
-     "L. 327-4"
+     "R. 263-7"
     ],
     "conseil": false,
     "cas": "Ne pas titulariser"
-   },
-   {
-    "titre": "Demander l’avis de la commission administrative paritaire",
-    "quand": "",
-    "texte": "À confirmer avec le centre de gestion : l’avis dépend du motif.",
-    "refs": [
-     "L. 327-4"
-    ],
-    "conseil": false,
-    "cas": "Prolonger"
    },
    {
     "titre": "Vérifier la formation d’intégration",
@@ -1135,16 +1214,28 @@
    {
     "titre": "Prendre l’arrêté de refus",
     "quand": "",
-    "texte": "Un entretien avant, une décision motivée, notifiée.",
+    "texte": "Une décision écrite, remise à l’agent. En fin de stage, les juges n’exigent pas de la motiver ; expliquer reste plus juste, et plus sûr. Si une faute est en cause, l’agent lit d’abord son dossier et répond.",
     "refs": [],
     "conseil": false,
     "cas": "Ne pas titulariser"
    },
    {
+    "titre": "Lire le statut particulier du grade",
+    "quand": "avant de décider",
+    "texte": "La prolongation n’est pas dans la liste des avis obligatoires de la commission paritaire. Un statut particulier peut l’interdire ou la limiter : le centre de gestion le dit.",
+    "refs": [
+     "R. 263-7",
+     "R. 327-11"
+    ],
+    "conseil": false,
+    "cas": "Prolonger"
+   },
+   {
     "titre": "Prendre l’arrêté de prolongation",
     "quand": "",
-    "texte": "Une fois, un an au plus. Ce temps ne compte pas pour l’ancienneté.",
+    "texte": "Quand les aptitudes ne suffisent pas encore. Un an au plus. Ce temps ne compte pas pour l’ancienneté.",
     "refs": [
+     "R. 327-12",
      "R. 327-11",
      "R. 327-13"
     ],
@@ -1215,10 +1306,13 @@
     "cas": "10 % d’écart ou moins"
    },
    {
-    "titre": "Proposer un avenant",
+    "titre": "Proposer l’avenant par lettre",
     "quand": "ensuite",
-    "texte": "Au-delà de 10 %, la modification est importante : l’agent peut refuser. Le refus ouvre une procédure longue, à préparer avec le centre de gestion.",
-    "refs": [],
+    "texte": "Recommandée, ou remise contre signature. L’agent a un mois pour répondre. La lettre lui dit que son silence vaut refus, et qu’un refus peut mener à un licenciement : à préparer avec le centre de gestion.",
+    "refs": [
+     "R. 331-12",
+     "R. 331-13"
+    ],
     "conseil": false,
     "cas": "Plus de 10 % d’écart, Contractuel"
    },
@@ -1263,12 +1357,20 @@
     "cas": "Plus de 10 % d’écart"
    },
    {
+    "titre": "Signer l’avenant et prévenir la paie",
+    "quand": "",
+    "texte": "Un exemplaire au centre de gestion.",
+    "refs": [],
+    "conseil": true,
+    "cas": "Plus de 10 % d’écart, Contractuel"
+   },
+   {
     "titre": "Prendre l’arrêté et prévenir la paie",
     "quand": "",
     "texte": "Sous 28 heures, l’agent change de caisse de retraite et de protection maladie.",
     "refs": [],
     "conseil": true,
-    "cas": "Plus de 10 % d’écart"
+    "cas": "Plus de 10 % d’écart, Fonctionnaire"
    }
   ],
   "savoir": [
@@ -1431,7 +1533,7 @@
    {
     "titre": "Voter la nouvelle adhésion",
     "quand": "",
-    "texte": "L’ancien contrat s’arrête le 31 décembre 2026. Le comité social du centre a donné son avis le 29 octobre 2026. Sans nouvelle adhésion, les agents ne sont plus couverts.",
+    "texte": "Le comité social du centre a donné son avis le 29 octobre 2026. Sans nouvelle adhésion, les agents ne sont plus couverts.",
     "refs": [],
     "conseil": false,
     "cas": "Contrat du centre de gestion"
@@ -1619,7 +1721,9 @@
     "titre": "Créer le poste, puis nommer",
     "quand": "après l’inscription",
     "texte": "Être sur la liste ne vaut pas nomination.",
-    "refs": [],
+    "refs": [
+     "L. 313-1"
+    ],
     "conseil": false,
     "cas": "Un cadre d’emplois au-dessus (promotion interne)"
    },
@@ -1656,8 +1760,10 @@
    {
     "titre": "Créer le poste au nouveau grade",
     "quand": "si besoin",
-    "texte": "Et supprimer l’ancien.",
-    "refs": [],
+    "texte": "Si aucun poste de ce grade n’est libre. Puis supprimer l’ancien.",
+    "refs": [
+     "L. 313-1"
+    ],
     "conseil": false,
     "cas": "Un grade au-dessus, même métier"
    },
@@ -1878,7 +1984,7 @@
    {
     "titre": "Retour ou prolongation",
     "quand": "",
-    "texte": "Au retour, l’agent retrouve un poste, au besoin en surnombre.",
+    "texte": "Au retour, l’agent retrouve un poste, au besoin en surnombre. Exception : une pause de plus de trois ans pour suivre son conjoint. La commune lui propose alors l’un des trois premiers postes libres.",
     "refs": [
      "L. 514-6"
     ],
@@ -1914,15 +2020,15 @@
    ],
    [
     "Préavis, moins de 6 mois de services",
-    "Préavis de huit jours, compté depuis l’envoi de la lettre recommandée."
+    "Préavis de huit jours. L’ancienneté se compte jusqu’au jour d’envoi de la lettre. Confirmer à l’agent son dernier jour, par écrit."
    ],
    [
     "Préavis, 6 mois à 2 ans",
-    "Préavis d’un mois, compté depuis l’envoi de la lettre recommandée."
+    "Préavis d’un mois. L’ancienneté se compte jusqu’au jour d’envoi de la lettre. Confirmer à l’agent son dernier jour, par écrit."
    ],
    [
     "Préavis, 2 ans et plus",
-    "Préavis de deux mois, compté depuis l’envoi de la lettre recommandée."
+    "Préavis de deux mois. L’ancienneté se compte jusqu’au jour d’envoi de la lettre. Confirmer à l’agent son dernier jour, par écrit."
    ]
   ],
   "faire": [
@@ -1940,7 +2046,7 @@
    {
     "titre": "Dernier jour, sauf accord sur une autre date",
     "quand": "selon l’ancienneté",
-    "texte": "",
+    "texte": "L’ancienneté se compte jusqu’au jour d’envoi de la lettre. Confirmer à l’agent son dernier jour, par écrit.",
     "refs": [
      "Décret 88-145, art. 39"
     ],
@@ -2121,6 +2227,16 @@
     "cas": ""
    },
    {
+    "titre": "Dire à l’agent la règle des six ans",
+    "quand": "avant la signature",
+    "texte": "S’il redevient agent territorial dans les six ans, même dans une autre collectivité, il rembourse l’indemnité à la commune, sous deux ans. La règle s’est élargie en 2026.",
+    "refs": [
+     "L. 552-4"
+    ],
+    "conseil": false,
+    "cas": ""
+   },
+   {
     "titre": "Signer la convention",
     "quand": "",
     "texte": "Quinze jours francs après l’entretien. Montant de l’indemnité et date de départ y sont écrits.",
@@ -2143,15 +2259,16 @@
    {
     "titre": "Départ possible",
     "quand": "",
-    "texte": "Prendre l’arrêté de radiation.",
-    "refs": [],
+    "texte": "Au plus tôt le lendemain de la fin de ce délai. Prendre l’arrêté de radiation.",
+    "refs": [
+     "Décret 2019-1593, art. 5"
+    ],
     "conseil": false,
     "cas": ""
    }
   ],
   "savoir": [
-   "Pas pour un stagiaire, ni pour un agent qui a droit à une retraite complète.",
-   "L’agent rembourse l’indemnité s’il est repris par la commune dans les six ans."
+   "Pas pour un stagiaire, ni pour un agent qui a l’âge et la durée d’une retraite complète."
   ]
  },
  {
@@ -2753,7 +2870,7 @@
    {
     "titre": "Payer ce qu’il n’a pas pu prendre",
     "quand": "sur la dernière paie",
-    "texte": "Seulement si la maladie, la parentalité ou le service l’en a empêché. Après une maladie, dans la limite de quatre semaines par an.",
+    "texte": "Seulement s’il n’a pas pu les prendre avant : maladie, parentalité, service. Quatre semaines par an au plus. Cette limite ne joue pas après un congé parental ou familial. Lui écrire combien de jours sont payés.",
     "refs": [
      "Décret 85-1250, art. 5-2"
     ],

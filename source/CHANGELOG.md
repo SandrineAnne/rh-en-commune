@@ -1,5 +1,30 @@
 # Versions
 
+## Relecture d'expert, 31 décembre 2026
+Chaque règle a été relue comme le ferait un responsable des ressources humaines d'une collectivité, texte officiel en main.
+
+**Corrigé**
+- **Rupture conventionnelle.** Depuis 2026, l'agent rembourse l'indemnité s'il redevient agent territorial dans les six ans, **dans n'importe quelle collectivité**. L'outil disait « s'il est repris par la commune ».
+- **Embauche.** Il manquait une formalité, obligatoire depuis le 8 août 2026 : l'attestation sur l'honneur, « pas d'indemnité de rupture conventionnelle depuis six ans ».
+- **Changer les heures d'un contractuel.** L'outil parlait de sa « caisse de retraite de fonctionnaire » : un contractuel n'y est pas. Et toute modification des heures se propose par lettre, avec un mois pour répondre. Le silence vaut refus.
+- **Refuser une titularisation.** L'avis de la commission paritaire est obligatoire. Pour prolonger le stage, il ne l'est pas. En fin de stage, le refus n'a pas à être motivé ; l'outil disait le contraire.
+- **Accident.** Une enquête ne donne trois mois de plus que pour un accident de trajet.
+- **Congés payés au départ.** La limite de quatre semaines vaut pour tous, sauf après un congé parental ou familial.
+- **Démission d'un contractuel** : c'est l'ancienneté qui se compte jusqu'à l'envoi de la lettre, pas le préavis.
+- **Pause pour suivre son conjoint** : après trois ans, le retour n'est plus garanti.
+
+**Nouveau**
+- **« Un enfant arrive »** : troisième enfant, jumeaux, trois bébés. Les dates se calculent.
+- Douze règles marquées « à confirmer » ont maintenant leur texte officiel : refus de temps partiel (entretien obligatoire), contrat envoyé à la préfecture, rupture d'un CDI…
+
+**Vérifié**
+- Les articles cités par l'outil ont été comparés à la base officielle des lois (LEGI, au 30 décembre 2026) : tous sont en vigueur au 1er janvier 2027, et chaque texte recopié est identique.
+- La loi de finances 2027, publiée le 31 décembre, ne change aucune règle de l'outil.
+
+## Précautions et feuille d'accident, 31 décembre 2026
+- En bas de l'outil : aucun nom d'agent, aucun motif d'arrêt de travail, l'avis du DPO et du RSSI avant de l'installer, une personne qui décide. Et les mentions légales. Demandé par un utilisateur.
+- **« Un agent s'est blessé au travail », agent du régime général** : il manquait une obligation. L'employeur remet à l'agent sa feuille d'accident (code de la sécurité sociale, L. 441-5).
+
 ## Robot de nuit, 28 décembre 2026
 - **Le ministère change son fichier ? Le robot le voit et nomme la colonne.** Avant, il s'arrêtait sur un message technique, et une colonne vidée passait inaperçue.
 - **Un signalement s'ouvre** quand la nuit s'est mal passée, et se ferme tout seul. Avant, il fallait ouvrir l'onglet « Actions ».

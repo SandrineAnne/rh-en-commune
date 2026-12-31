@@ -2,7 +2,7 @@
 'use strict';
 const path = require('path'), R = path.join(__dirname, '..'), q = f => require(R + '/src/coeur/' + f);
 q('dates.js'); q('regles.js'); q('calendrier.js'); const C = q('centre.js'), B = q('situations.js'); q('situations2.js'); q('situations3.js'); q('chiffres.js'); const AN = q('annee.js'), Q = q('recherche.js'), NV = q('nouveautes.js'), Z = q('lire.js'), K = q('classeur.js'), I = q('internes.js'), O = q('officiel.js'), M = q('maj.js'), A = q('archive.js');
-const L = require(R + '/src/donnees/loiret.json'), T = require(R + '/src/donnees/textes.json'), DO = require(R + '/src/donnees/documents.json'), OF = require(R + '/src/donnees/officiel.json'), jour = '2026-12-25';
+const L = require(R + '/src/donnees/loiret.json'), T = require(R + '/src/donnees/textes.json'), DO = require(R + '/src/donnees/documents.json'), OF = require(R + '/src/donnees/officiel.json'), jour = '2026-12-31';
 let n = 0; const ko = []; const ok = (v, m) => { n++; if (!v) ko.push(m); }, refuse = async (f, m) => { n++; try { await f(); ko.push(m); } catch (e) { if (!(e instanceof Z.Refus)) ko.push(m + ' : ' + e.message); } };
 (async () => {
   for (const c of L.communes) c.epci = (L.epci[c.e] || {}).n; O.preparer(OF, L.communes); const F = Object.assign(L, { textes: T.textes, lu: T.lu, officiel: OF, juris: require(R + '/src/donnees/jurisprudence.json'), nbDocs: DO.docs.length, nbPages: DO.pages.length }); M.socle(F);
